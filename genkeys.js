@@ -17,18 +17,27 @@ let jwk = jose.JWK.generateSync("RSA", 2048, {
 	use: "enc",
 });
 
-//let pub = jwk.toPEM();
-let pub = JSON.stringify(jwk);
+//let pub = jwk.toPEM(); //PEM format
+let pub = JSON.stringify(jwk);// CIAM wants it in JSON format
 let pvt = jwk.toPEM(true);
 
 // const publicKeyName = "ciam-cert-key-nonprod-public.pem";
 // const privateKeyName = "ciam-cert-key-nonprod-private.pem";
 
-const publicKeyName = "ciam-cert-key-prod-public.pem";
-const privateKeyName = "ciam-cert-key-prod-private.pem";
+// const publicKeyName = "tripx-ciam-cert-key-dev-public.pem";
+// const privateKeyName = "tripx-ciam-cert-key-dev-private.pem";
+
+const publicKeyName = "tripx-ciam-cert-key-uat-public.pem";
+const privateKeyName = "tripx-ciam-cert-key-uat-private.pem";
+
+// const publicKeyName = "tripx-ciam-cert-key-prod-public.pem";
+// const privateKeyName = "tripx-ciam-cert-key-prod-private.pem";
+
+
+
 
 console.log(`public (saved in ./${publicKeyName}):\n${pub}`);
 console.log(`private (saved in ./${privateKeyName}):\n${pvt}`);
 
-fs.writeFileSync(`./${publicKeyName}`, pub);
-fs.writeFileSync(`./${privateKeyName}`, pvt);
+fs.writeFileSync(`./generatedKeys/${publicKeyName}`, pub);
+fs.writeFileSync(`./generatedKeys/${privateKeyName}`, pvt);
